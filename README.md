@@ -1,0 +1,75 @@
+# AI Coding Template
+
+A portable template for AI-assisted software work across coding agents.
+
+The repository provides:
+
+- shared root instructions in `AGENTS.md`
+- a Claude-compatible `CLAUDE.md` symlink to `AGENTS.md`
+- portable Agent Skills under `.agents/skills`
+- a `.claude/skills` symlink to the same skill directory
+- small scripts to check or materialize the compatibility layout
+
+## Repository Layout
+
+```text
+.
+├── AGENTS.md
+├── CLAUDE.md -> AGENTS.md
+├── .agents/
+│   └── skills/
+│       ├── coding-principles/
+│       ├── evidence-code-review/
+│       ├── hypothesis-debugging/
+│       └── safe-change-workflow/
+├── .claude/
+│   └── skills -> ../.agents/skills
+└── scripts/
+    ├── doctor-agent-surfaces.sh
+    └── materialize-claude-skills.sh
+```
+
+## How To Use
+
+Copy or template this repository into a project, then customize the project-specific parts of `AGENTS.md`:
+
+- setup commands
+- test commands
+- project layout
+- deployment or release workflow
+- sensitive paths and risk boundaries
+
+Keep durable engineering principles in skills when they are task-specific. Root instructions are loaded every session, so they should stay short.
+
+## Compatibility Notes
+
+This repository uses symlinks for compatibility:
+
+- `CLAUDE.md -> AGENTS.md`
+- `.claude/skills -> ../.agents/skills`
+
+On platforms where symlinks are inconvenient, run:
+
+```bash
+scripts/materialize-claude-skills.sh
+```
+
+That script replaces `.claude/skills` with a copied directory.
+
+Run this to check the layout:
+
+```bash
+scripts/doctor-agent-surfaces.sh
+```
+
+## Design Principle
+
+The template keeps three layers separate:
+
+1. **Root instructions**: short rules every session should see.
+2. **Skills**: reusable workflows and checklists loaded only when relevant.
+3. **Project-specific context**: commands, architecture, boundaries, and examples for the current repository.
+
+## Public Inputs
+
+This template is a public, generalized rewrite of engineering guidance patterns used in mature agent-assisted software projects. It intentionally avoids copying private context or project-specific memory. When borrowing from an existing repository's instructions, keep only reusable principles and leave repository-specific commands, paths, and implementation notes behind.
