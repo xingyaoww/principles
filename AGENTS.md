@@ -70,12 +70,16 @@ High-risk work should produce a dry-run artifact or explicit preview before exec
 
 ## Skills
 
-Use repository skills when the task matches:
+Repository skills live under `.agents/skills/`. When a task matches a skill, read that skill's `SKILL.md` before planning or editing. Do not copy the skill body into this file; keep `AGENTS.md` as the always-loaded index.
 
-- `coding-principles`: architecture, feature design, API surface, ownership boundaries
-- `hypothesis-debugging`: bugs, flaky behavior, regressions, unclear failures
-- `evidence-code-review`: code review, PR review, design review, risk assessment
-- `safe-change-workflow`: destructive, external, production, security, or data-affecting changes
+| Skill | Path | Use When |
+|---|---|---|
+| `coding-principles` | `.agents/skills/coding-principles/SKILL.md` | Architecture, feature design, API surface, ownership boundaries, data-flow decisions, compatibility tradeoffs |
+| `hypothesis-debugging` | `.agents/skills/hypothesis-debugging/SKILL.md` | Bugs, flaky behavior, regressions, unclear failures, performance issues, root-cause analysis |
+| `evidence-code-review` | `.agents/skills/evidence-code-review/SKILL.md` | Code review, PR review, design review, risk assessment, missing verification |
+| `safe-change-workflow` | `.agents/skills/safe-change-workflow/SKILL.md` | Destructive, external, production, security, compatibility, or data-affecting changes |
+
+`CLAUDE.md` points at this file, and `.claude/skills` points at `.agents/skills`, so the same instructions and skills are shared across compatible agents.
 
 ## Temporary Artifacts
 

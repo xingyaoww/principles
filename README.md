@@ -41,6 +41,8 @@ Copy or template this repository into a project, then customize the project-spec
 
 Keep durable engineering principles in skills when they are task-specific. Root instructions are loaded every session, so they should stay short.
 
+`AGENTS.md` acts as the always-loaded index. It names each repository skill, points to the exact `.agents/skills/<skill>/SKILL.md` file, and tells agents when to read it.
+
 ## Compatibility Notes
 
 This repository uses symlinks for compatibility:
