@@ -25,31 +25,38 @@ Coding is building verifiable feedback loops. Code is the changeable medium; dur
 4. **Design the data path before the control flow.**
    Well-shaped data structures and clear data flow often remove conditional complexity. Identify the core entities, relationships, ownership, and transformations before adding logic.
 
-5. **Prefer simple designs that remove special cases.**
+5. **Prefer immutable carrier data.**
+   Configs, tasks, events, and persisted result records should usually be frozen
+   or immutable. Avoid constructing partially empty carrier objects and filling
+   them through later assignment. Construct complete values at the boundary, or
+   return a new value with explicit updates. Keep mutation local to runtime
+   accumulators where it is the simpler model.
+
+6. **Prefer simple designs that remove special cases.**
    The best simplification makes an edge case become a normal case. Prefer reshaping the model or boundary over adding another branch.
 
-6. **Preserve compatibility deliberately.**
+7. **Preserve compatibility deliberately.**
    Stability is part of the product. Consider existing users, persisted data, public APIs, command behavior, and integration contracts before changing behavior.
 
-7. **Prefer canonical owners over local cleverness.**
+8. **Prefer canonical owners over local cleverness.**
    Put behavior in the layer that owns it. Runtime behavior belongs in runtime code, provider differences in adapters, authorization in server-side contracts, and UI code in presentation surfaces.
 
-8. **Keep surface area honest.**
+9. **Keep surface area honest.**
    New APIs, flags, config, tools, and skills should correspond to real use cases or boundaries. Remove speculative knobs.
 
-9. **Make state durable and inspectable.**
+10. **Make state durable and inspectable.**
    Important state should not exist only in conversation, process memory, or timing assumptions. Prefer files, diffs, event logs, snapshots, database rows, traces, and structured logs.
 
-10. **Debug by hypothesis.**
+11. **Debug by hypothesis.**
    Make a falsifiable guess, run the cheapest high-signal experiment, record what it ruled out, and then patch.
 
-11. **Separate QA, CI, and review.**
+12. **Separate QA, CI, and review.**
    CI runs automated checks. QA validates real behavior. Review evaluates design, risk, and maintainability. They support each other but do not replace each other.
 
-12. **Gate risk at the boundary.**
+13. **Gate risk at the boundary.**
    Destructive, external, production, or sensitive operations need dry runs, preview artifacts, audit trails, and rollback plans.
 
-13. **Optimize the bottleneck, not the visible pain.**
+14. **Optimize the bottleneck, not the visible pain.**
     Identify whether the bottleneck is context, tests, deployment, observability, ownership, dependency topology, or model/tool capability before adding new machinery.
 
 ## Implementation Checklist

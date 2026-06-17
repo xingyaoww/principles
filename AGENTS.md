@@ -13,6 +13,11 @@ Before editing, make the work concrete:
 - Identify the canonical owner for the behavior. Put runtime behavior in runtime code, provider differences in adapters, policy in policy/config layers, and presentation in UI layers.
 - Check whether the change affects public APIs, persisted data, CLI behavior, config files, workflows, or third-party integrations. Preserve compatibility unless the task explicitly asks for a breaking change.
 - Prefer a data-shape or boundary change that makes special cases normal over adding conditionals around every special case.
+- Prefer frozen/immutable data structures for configs, tasks, events, and
+  persisted result records. Avoid creating partially empty carrier objects and
+  filling them through later assignment; construct complete values at the
+  boundary, or return a new value with explicit updates. Keep mutable state only
+  for local runtime accumulators where mutation is the simpler model.
 - Add API, configuration, tool, or skill surface only when there is a real caller, boundary, or repeated workflow. Remove speculative knobs.
 - For bugs, state the leading hypothesis and the experiment that would falsify it before changing several things at once.
 - Match verification depth to risk: unit checks for narrow logic, integration or real-path checks for user-visible, security, runtime, or cross-system behavior.
