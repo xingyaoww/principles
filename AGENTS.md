@@ -6,28 +6,30 @@ Keep this file short. Put reusable procedures in `.agents/skills/` so they load 
 
 ## Operating Contract
 
-- Define done as an observable state before editing.
-- Read the existing code and local conventions before introducing abstractions.
-- Prefer simple designs that remove special cases instead of adding branches around them.
-- Preserve backward compatibility unless the task explicitly calls for a breaking change.
-- Start from the real user or maintainer problem; do not optimize for theoretical edge cases before the practical path is clear.
-- Put behavior in the canonical owner; avoid duplicating logic across layers.
-- Keep API, configuration, and tool surfaces honest. Add surface area only when it represents a real boundary or use case.
-- Debug by hypothesis and evidence, not by trying many edits at once.
-- Verify through the real execution path when behavior crosses user-visible, security, runtime, or system boundaries.
-- Gate destructive, external, or production-affecting actions with dry runs, reviewable diffs, audit trails, and rollback plans.
-- Preserve intent, context, and boundaries in docs, tests, types, commit messages, and pull request notes.
+Before editing, make the work concrete:
+
+- Write down the observable completion signal: the test that passes, command output that changes, UI behavior that appears, API response that is preserved, or review checklist that will be satisfied.
+- Read the closest existing implementation of the same pattern. Reuse local helpers, data models, naming, and tests before adding new abstractions.
+- Identify the canonical owner for the behavior. Put runtime behavior in runtime code, provider differences in adapters, policy in policy/config layers, and presentation in UI layers.
+- Check whether the change affects public APIs, persisted data, CLI behavior, config files, workflows, or third-party integrations. Preserve compatibility unless the task explicitly asks for a breaking change.
+- Prefer a data-shape or boundary change that makes special cases normal over adding conditionals around every special case.
+- Add API, configuration, tool, or skill surface only when there is a real caller, boundary, or repeated workflow. Remove speculative knobs.
+- For bugs, state the leading hypothesis and the experiment that would falsify it before changing several things at once.
+- Match verification depth to risk: unit checks for narrow logic, integration or real-path checks for user-visible, security, runtime, or cross-system behavior.
+- For destructive, external, production, or data-sensitive actions, produce a dry-run artifact or explicit preview before execution.
+- Preserve intent in durable artifacts: tests for behavior, comments for non-obvious invariants, docs for workflow changes, and pull request notes for tradeoffs.
 - Do not narrate internal runtime identity unless the user explicitly asks.
 
 ## Work Loop
 
-1. Establish context: read the relevant files, commands, tests, and existing patterns.
+1. Establish context: inspect the repo layout, relevant files, existing tests, and commands before deciding on an approach.
 2. If nested instruction files exist near the files you will edit, read the closest one before changing code.
-3. Analyze the core data structures, data flow, and compatibility impact.
-4. State or infer the completion criteria in concrete terms.
-5. Make the smallest coherent change that satisfies the criteria.
-6. Run the most relevant verification available for the risk level.
-7. Report what changed, how it was verified, and any residual risk.
+3. Check the skill index below. If the task matches a skill, read its `SKILL.md` before planning.
+4. Define the completion criteria and verification command or artifact. If no direct verification exists, state the manual check or residual risk.
+5. Analyze the data structures, data flow, ownership boundary, and compatibility impact.
+6. Make the smallest coherent change that satisfies the criteria. Avoid unrelated refactors.
+7. Run the most relevant verification available for the risk level.
+8. Report the changed files, verification result, compatibility impact, and remaining risk.
 
 ## Project Commands
 
