@@ -47,16 +47,22 @@ Coding is building verifiable feedback loops. Code is the changeable medium; dur
 10. **Make state durable and inspectable.**
    Important state should not exist only in conversation, process memory, or timing assumptions. Prefer files, diffs, event logs, snapshots, database rows, traces, and structured logs.
 
-11. **Debug by hypothesis.**
+11. **Persist raw artifacts before derived summaries.**
+   Runtime, rollout, and environment stages should run the system and persist
+   the raw durable artifacts they can observe. Avoid lossy intermediate summaries
+   in runners just because reports may want metrics later. Let downstream report,
+   eval, or training stages process raw artifacts into derived metrics.
+
+12. **Debug by hypothesis.**
    Make a falsifiable guess, run the cheapest high-signal experiment, record what it ruled out, and then patch.
 
-12. **Separate QA, CI, and review.**
+13. **Separate QA, CI, and review.**
    CI runs automated checks. QA validates real behavior. Review evaluates design, risk, and maintainability. They support each other but do not replace each other.
 
-13. **Gate risk at the boundary.**
+14. **Gate risk at the boundary.**
    Destructive, external, production, or sensitive operations need dry runs, preview artifacts, audit trails, and rollback plans.
 
-14. **Optimize the bottleneck, not the visible pain.**
+15. **Optimize the bottleneck, not the visible pain.**
     Identify whether the bottleneck is context, tests, deployment, observability, ownership, dependency topology, or model/tool capability before adding new machinery.
 
 ## Implementation Checklist

@@ -18,6 +18,9 @@ Before editing, make the work concrete:
   filling them through later assignment; construct complete values at the
   boundary, or return a new value with explicit updates. Keep mutable state only
   for local runtime accumulators where mutation is the simpler model.
+- Runtime or environment stages should persist raw durable artifacts they can
+  observe. Avoid deriving lossy summaries in the runner just because a later
+  report may want them; let downstream stages process raw artifacts into metrics.
 - Add API, configuration, tool, or skill surface only when there is a real caller, boundary, or repeated workflow. Remove speculative knobs.
 - For bugs, state the leading hypothesis and the experiment that would falsify it before changing several things at once.
 - Match verification depth to risk: unit checks for narrow logic, integration or real-path checks for user-visible, security, runtime, or cross-system behavior.
