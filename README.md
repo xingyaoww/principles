@@ -18,22 +18,15 @@ The repository provides:
 ├── CLAUDE.md -> AGENTS.md
 ├── .agents/
 │   └── skills/
-│       ├── caveman/
-│       ├── caveman-commit/
-│       ├── caveman-review/
 │       ├── coding-principles/
 │       ├── evidence-code-review/
 │       ├── hypothesis-debugging/
-│       ├── ponytail/
-│       ├── ponytail-review/
-│       ├── safe-change-workflow/
-│       └── show-me/
+│       └── safe-change-workflow/
 ├── .claude/
 │   └── skills -> ../.agents/skills
 └── scripts/
     ├── doctor-agent-surfaces.sh
-    ├── materialize-claude-skills.sh
-    └── update-vendored-skills.sh
+    └── materialize-claude-skills.sh
 ```
 
 ## How To Use
@@ -82,11 +75,3 @@ The template keeps three layers separate:
 ## Public Inputs
 
 This template is a public, generalized rewrite of engineering guidance patterns used in mature agent-assisted software projects. It intentionally avoids copying private context or project-specific memory. When borrowing from an existing repository's instructions, keep only reusable principles and leave repository-specific commands, paths, and implementation notes behind.
-
-Public inputs currently reflected in the template include patterns from OpenHands repository instructions and code-review guidance. Ponytail, Show Me, and Caveman are vendored as upstream skills under `.agents/skills/`; see `THIRD_PARTY_NOTICES.md` for source, commit, and license details.
-
-To refresh vendored skills, run:
-
-```bash
-scripts/update-vendored-skills.sh
-```

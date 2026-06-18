@@ -9,11 +9,6 @@ Use a review stance: prioritize bugs, regressions, security issues, boundary mis
 
 Do not modify code while using this skill unless the user explicitly asks for fixes. Provide specific, actionable review feedback.
 
-For focused variants:
-
-- Read `.agents/skills/ponytail-review/SKILL.md` when the user asks what can be deleted or whether the change is over-engineered.
-- Read `.agents/skills/caveman-review/SKILL.md` when the user wants terse one-line PR comments.
-
 ## Before Reviewing
 
 Ask three questions before writing findings:
@@ -21,7 +16,6 @@ Ask three questions before writing findings:
 1. Is this solving a real user, maintainer, or production problem?
 2. Is there a simpler data shape, boundary, or control flow?
 3. What existing behavior, API, workflow, data, or integration could this break?
-4. Can any new code be deleted, replaced by stdlib/native behavior, or collapsed to a smaller diff?
 
 ## Grounding Rules
 
@@ -41,31 +35,28 @@ Avoid false positives caused by incomplete diffs or line-number drift.
 2. **Simplicity and data shape**
    Could the change become simpler by reshaping data structures, data flow, or ownership instead of adding conditionals? Look for avoidable copying, unclear ownership, and structures that force special cases.
 
-3. **Unnecessary code**
-   Did the change reinvent the standard library, native platform behavior, or an installed dependency? Does it add an abstraction, config knob, wrapper, or file for a future that has not arrived?
-
-4. **Backward compatibility**
+3. **Backward compatibility**
    Could existing users, integrations, persisted data, public APIs, CLI behavior, or documented workflows break?
 
-5. **Ownership boundaries**
+4. **Ownership boundaries**
    Is behavior implemented in the canonical layer, or duplicated in a caller/UI/script?
 
-6. **Pragmatism**
+5. **Pragmatism**
    Does the complexity match the severity of the real problem, or is the change solving an imagined edge case?
 
-7. **API and config surface**
+6. **API and config surface**
    Does new surface represent a real boundary? Is it typed, documented, and validated?
 
-8. **State and recovery**
+7. **State and recovery**
    Is important state durable, inspectable, and recoverable? Are async/event flows reconciled after disconnects or partial failures?
 
-9. **Security and data boundaries**
+8. **Security and data boundaries**
    Focus on concrete exploit or data-loss paths: unsanitized input, command injection, SQL injection, hardcoded secrets, unsafe crypto, privilege escalation, data exposure, memory safety, or concurrency bugs that corrupt state.
 
-10. **Verification**
+9. **Verification**
    Are tests, examples, screenshots, logs, or real workflow runs sufficient for the risk level?
 
-11. **Dependencies and supply chain**
+10. **Dependencies and supply chain**
     If dependencies or lockfiles changed, check for downgrades, newly introduced packages, very recent releases, provenance concerns, and whether the change was intentional. Use `references/supply-chain-security.md` for deeper review.
 
 ## Review Method
@@ -100,16 +91,6 @@ For each finding:
 - explain why it matters
 - suggest a concrete fix or verification
 
-Keep individual findings terse and actionable. A good inline-style finding is one line: location, problem, fix. Expand only for security, architecture, or ambiguity where compression would hide the reasoning.
-
-For over-engineering findings, use direct tags when helpful:
-
-- `delete`: remove dead code, speculative flexibility, or unused layers
-- `stdlib`: replace hand-rolled code with a standard library feature
-- `native`: use a platform feature instead of custom code or dependency
-- `yagni`: remove abstraction/config/flexibility with one caller or no real use
-- `shrink`: same behavior in less code
-
 Always end with:
 
 - `Risk Assessment`: LOW, MEDIUM, or HIGH with one sentence explaining the classification
@@ -128,7 +109,6 @@ If no issues are found, say so directly and mention any remaining test gaps or r
 - posting style nits that a formatter or linter should handle
 - commenting on acceptable code just to show that it was inspected
 - treating "tested locally" as evidence without commands, outputs, screenshots, or other artifacts
-- writing long review comments where one line can name the failure and fix
 
 ## Optional References
 
