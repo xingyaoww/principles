@@ -1,0 +1,21 @@
+{
+  "name": "engineering-principles",
+  "interface": {
+    "displayName": "Engineering Principles"
+  },
+  "plugins": [
+    {
+      "name": "engineering-principles",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/xingyaoww/ai-coding-template.git",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,77 +1,68 @@
-# AI Coding Template
+# Engineering Principles
 
-A portable template for AI-assisted software work across coding agents.
+A small user-level skill/plugin for AI coding agents.
 
-The repository provides:
+It keeps one ruleset active across sessions and subagents: observable done, existing path first, data shape before control flow, honest surface area, durable raw artifacts, hypothesis debugging, and risk gates for irreversible work.
 
-- shared root instructions in `AGENTS.md`
-- a Claude-compatible `CLAUDE.md` symlink to `AGENTS.md`
-- portable Agent Skills under `.agents/skills`
-- a `.claude/skills` symlink to the same skill directory
-- small scripts to check or materialize the compatibility layout
-
-## Repository Layout
+## What Ships
 
 ```text
-.
-├── AGENTS.md
-├── CLAUDE.md -> AGENTS.md
-├── .agents/
-│   └── skills/
-│       ├── coding-principles/
-│       ├── evidence-code-review/
-│       ├── hypothesis-debugging/
-│       └── safe-change-workflow/
-├── .claude/
-│   └── skills -> ../.agents/skills
-└── scripts/
-    ├── doctor-agent-surfaces.sh
-    └── materialize-claude-skills.sh
+skills/engineering-principles/SKILL.md  # canonical ruleset
+hooks/                                  # Claude/Codex/Copilot lifecycle hooks
+.opencode/plugins/                     # OpenCode system-prompt injection
+.codex-plugin/plugin.json              # Codex plugin manifest
+.claude-plugin/plugin.json             # Claude plugin manifest
+tests/                                  # hook and adapter checks
 ```
 
-## How To Use
+The repo intentionally avoids project-template files. Install it at the user or agent level instead of copying it into every codebase.
 
-Copy or template this repository into a project, then customize the project-specific parts of `AGENTS.md`:
+## Modes
 
-- setup commands
-- test commands
-- project layout
-- deployment or release workflow
-- sensitive paths and risk boundaries
+- `light`: apply the loop with minimal output.
+- `standard`: default; include evidence, compatibility impact, and residual risk.
+- `strict`: challenge speculative surface, silent fallbacks, lossy summaries, and unsupported scope.
 
-Keep durable engineering principles in skills when they are task-specific. Root instructions are loaded every session, so they should stay short.
+Switch modes with:
 
-`AGENTS.md` acts as the always-loaded index. It names each repository skill, points to the exact `.agents/skills/<skill>/SKILL.md` file, and tells agents when to read it.
+```text
+/engineering-principles light
+/engineering-principles standard
+/engineering-principles strict
+/engineering-principles off
+```
 
-## Compatibility Notes
+Short aliases accepted by hooks: `/principles` and `/ep`.
 
-This repository uses symlinks for compatibility:
+## Install
 
-- `CLAUDE.md -> AGENTS.md`
-- `.claude/skills -> ../.agents/skills`
-
-On platforms where symlinks are inconvenient, run:
+Codex:
 
 ```bash
-scripts/materialize-claude-skills.sh
+codex plugin marketplace add xingyaoww/ai-coding-template
 ```
 
-That script replaces `.claude/skills` with a copied directory.
+Then open `/plugins`, install Engineering Principles, review and trust the lifecycle hooks, and start a new thread.
 
-Run this to check the layout:
+Claude Code:
+
+```text
+/plugin marketplace add xingyaoww/ai-coding-template
+/plugin install engineering-principles@engineering-principles
+```
+
+OpenCode from a checkout:
+
+```json
+{ "plugin": ["./.opencode/plugins/engineering-principles.mjs"] }
+```
+
+The hooks require `node` on the non-interactive shell PATH. If Node is missing, the skill files still work; always-on hook injection will stay quiet.
+
+## Development
 
 ```bash
-scripts/doctor-agent-surfaces.sh
+npm test
 ```
 
-## Design Principle
-
-The template keeps three layers separate:
-
-1. **Root instructions**: short rules every session should see.
-2. **Skills**: reusable workflows and checklists loaded only when relevant.
-3. **Project-specific context**: commands, architecture, boundaries, and examples for the current repository.
-
-## Public Inputs
-
-This template is a public, generalized rewrite of engineering guidance patterns used in mature agent-assisted software projects. It intentionally avoids copying private context or project-specific memory. When borrowing from an existing repository's instructions, keep only reusable principles and leave repository-specific commands, paths, and implementation notes behind.
+This package derives its lifecycle hook architecture from Ponytail. See `NOTICE.md` for attribution.

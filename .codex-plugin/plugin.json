@@ -1,0 +1,29 @@
+{
+  "name": "engineering-principles",
+  "version": "0.1.0",
+  "description": "Always-on engineering principles for AI coding agents: observable done, data path first, honest surface area, durable evidence.",
+  "author": {
+    "name": "Xingyao Wang",
+    "url": "https://github.com/xingyaoww"
+  },
+  "homepage": "https://github.com/xingyaoww/ai-coding-template",
+  "repository": "https://github.com/xingyaoww/ai-coding-template",
+  "license": "MIT",
+  "keywords": ["engineering-principles", "code-review", "debugging", "productivity"],
+  "skills": "./skills/",
+  "hooks": "./hooks/claude-codex-hooks.json",
+  "interface": {
+    "displayName": "Engineering Principles",
+    "shortDescription": "Verifiable engineering discipline",
+    "longDescription": "Keep coding agents focused on observable completion, existing implementation paths, data flow, ownership boundaries, compatibility, durable artifacts, and risk-gated changes.",
+    "developerName": "Xingyao Wang",
+    "category": "Productivity",
+    "capabilities": ["Instructions", "Lifecycle hooks"],
+    "websiteURL": "https://github.com/xingyaoww/ai-coding-template",
+    "defaultPrompt": [
+      "Use Engineering Principles for this change.",
+      "Review this diff with Engineering Principles.",
+      "Find the smallest verifiable implementation."
+    ]
+  }
+}

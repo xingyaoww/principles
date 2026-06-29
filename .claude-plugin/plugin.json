@@ -1,0 +1,10 @@
+{
+  "name": "engineering-principles",
+  "version": "0.1.0",
+  "description": "Always-on engineering principles for AI coding agents: observable done, data path first, honest surface area, durable evidence.",
+  "author": {
+    "name": "Xingyao Wang",
+    "url": "https://github.com/xingyaoww"
+  },
+  "hooks": "./hooks/claude-codex-hooks.json"
+}

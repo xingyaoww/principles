@@ -1,0 +1,20 @@
+{
+  "name": "engineering-principles",
+  "description": "Always-on engineering principles for AI coding agents.",
+  "owner": {
+    "name": "Xingyao Wang",
+    "url": "https://github.com/xingyaoww"
+  },
+  "plugins": [
+    {
+      "name": "engineering-principles",
+      "description": "Observable done, data path first, honest surface area, durable evidence.",
+      "source": "./",
+      "category": "productivity",
+      "tags": ["engineering-principles", "code-review", "debugging", "productivity"],
+      "commands": "commands/",
+      "skills": "skills/",
+      "hooks": "hooks/copilot-hooks.json"
+    }
+  ]
+}
