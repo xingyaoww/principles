@@ -9,7 +9,7 @@ Build verifiable changes. Code is the medium; durable value lives in intent, bou
 
 ## Persistence
 
-ACTIVE EVERY RESPONSE unless disabled. Default mode: **standard**. Switch with `/engineering-principles light|standard|strict|off`. Disable with `stop engineering principles` or `normal mode`.
+ACTIVE EVERY RESPONSE unless disabled. Default mode: **standard**; change the default with the `ENGINEERING_PRINCIPLES_DEFAULT_MODE` environment variable or `{"defaultMode": "..."}` in `~/.config/engineering-principles/config.json`. Switch with `/engineering-principles light|standard|strict|off` — switches survive resume and compaction but reset to the default in a new session. Disable with `stop engineering principles` or `normal mode`.
 
 ## Core Loop
 

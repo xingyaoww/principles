@@ -1,9 +1,11 @@
 #!/usr/bin/env node
-// On Windows the lifecycle hooks run via PowerShell, which does not expand
-// cmd.exe-style %VAR%; it needs $env:VAR.
-// The hook also has to point at a script that actually ships in hooks/.
-// This guards both failure modes: the original %CLAUDE_PLUGIN_ROOT% bug, and
-// the "switch to a .ps1 that doesn't exist" mistake.
+// Claude Code runs hook commands under Git Bash on Windows, falling back to
+// PowerShell only when Git Bash is absent. That fallback rejects POSIX guard
+// syntax (command -v, &&, redirects), so the shared commands must stay
+// compatible with both shells. The hooks also have to point at scripts that
+// actually ship in hooks/, and the failure policy is deliberate: SessionStart
+// surfaces a missing node/crash once per session, while the per-prompt and
+// subagent hooks swallow failures so a broken install cannot spam every turn.
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -16,8 +18,6 @@ const HOST_PLUGIN_MANIFESTS = [
   '.claude-plugin/plugin.json',
   '.codex-plugin/plugin.json',
 ];
-// cmd.exe variable syntax (%FOO%); PowerShell leaves it literal, breaking the path.
-const CMD_VAR_SYNTAX = /%[A-Za-z_][A-Za-z0-9_]*%/;
 // PowerShell 5.1 rejects these POSIX shell guards when a host runs `command`.
 const POSIX_GUARD_SYNTAX = /\bcommand\s+-v\b|&&|\|\||>\/dev\/null|2>&1/;
 // Pull the hooks/<script> a command launches, so we can check it exists.
@@ -25,46 +25,60 @@ const HOOK_SCRIPT = /hooks[\\/]([\w.-]+\.(?:js|mjs|cjs|ps1|sh))/;
 
 // Read inside each case so a missing/malformed file fails as a clean assertion,
 // not a load-time crash.
-function commandHooks() {
-  const config = JSON.parse(fs.readFileSync(path.join(root, HOOKS_JSON), 'utf8'));
-  return Object.values(config.hooks)
+function hookConfig() {
+  return JSON.parse(fs.readFileSync(path.join(root, HOOKS_JSON), 'utf8')).hooks;
+}
+
+function commandsFor(event) {
+  return hookConfig()[event]
+    .flatMap((entry) => entry.hooks)
+    .map((h) => h.command)
+    .filter(Boolean);
+}
+
+function allHooks() {
+  return Object.values(hookConfig())
     .flat()
     .flatMap((entry) => entry.hooks);
 }
 
-test('every commandWindows uses PowerShell $env: syntax, not cmd.exe %VAR%', () => {
-  const windowsCommands = commandHooks()
-    .map((h) => h.commandWindows)
-    .filter(Boolean);
-  assert.ok(windowsCommands.length > 0, 'expected at least one commandWindows entry');
-  for (const cmd of windowsCommands) {
-    assert.doesNotMatch(cmd, CMD_VAR_SYNTAX, `commandWindows uses cmd.exe %VAR% (breaks under PowerShell): ${cmd}`);
-  }
-});
-
-test('shared hook commands avoid POSIX-only guard syntax', () => {
-  const commands = commandHooks()
-    .map((h) => h.command)
-    .filter(Boolean);
-  assert.ok(commands.length > 0, 'expected at least one shared command entry');
+test('hook commands avoid POSIX-only guard syntax', () => {
+  const commands = allHooks().map((h) => h.command).filter(Boolean);
+  assert.ok(commands.length > 0, 'expected at least one command entry');
   for (const cmd of commands) {
     assert.doesNotMatch(cmd, POSIX_GUARD_SYNTAX, `command uses POSIX-only guard syntax: ${cmd}`);
   }
 });
 
-test('shared hook commands keep lifecycle hooks non-blocking', () => {
-  const commands = commandHooks()
-    .map((h) => h.command)
-    .filter(Boolean);
-  assert.ok(commands.length > 0, 'expected at least one shared command entry');
+test('no hook uses the unsupported commandWindows field', () => {
+  // commandWindows is not part of the Claude Code hooks schema; hosts would
+  // silently ignore it while tests certify dead config.
+  for (const hook of allHooks()) {
+    assert.equal(hook.commandWindows, undefined, 'commandWindows is not a real hooks field');
+  }
+});
+
+test('per-prompt and subagent hooks stay non-blocking', () => {
+  for (const event of ['UserPromptSubmit', 'SubagentStart']) {
+    const commands = commandsFor(event);
+    assert.ok(commands.length > 0, `expected at least one ${event} command`);
+    for (const cmd of commands) {
+      assert.match(cmd, /;\s*exit 0$/, `${event} must swallow failures instead of spamming every turn: ${cmd}`);
+    }
+  }
+});
+
+test('SessionStart surfaces failures instead of swallowing them', () => {
+  const commands = commandsFor('SessionStart');
+  assert.ok(commands.length > 0, 'expected at least one SessionStart command');
   for (const cmd of commands) {
-    assert.match(cmd, /;\s*exit 0$/, `command must exit successfully if node or the hook script fails: ${cmd}`);
+    assert.doesNotMatch(cmd, /exit 0/, `a missing node or crashed hook must be visible once per session: ${cmd}`);
   }
 });
 
 test('every hook command points at a script that ships in hooks/', () => {
-  for (const hook of commandHooks()) {
-    for (const cmd of [hook.command, hook.commandWindows].filter(Boolean)) {
+  for (const hook of allHooks()) {
+    for (const cmd of [hook.command].filter(Boolean)) {
       const match = cmd.match(HOOK_SCRIPT);
       assert.ok(match, `cannot find a hooks/ script in command: ${cmd}`);
       const script = path.join(root, 'hooks', match[1]);

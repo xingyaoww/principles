@@ -1,5 +1,4 @@
 {
-  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "engineering-principles",
   "description": "Always-on engineering principles for AI coding agents.",
   "owner": {

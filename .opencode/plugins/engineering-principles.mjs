@@ -9,7 +9,7 @@ import { fileURLToPath } from 'url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
 const { getEngineeringPrinciplesInstructions } = require('../../hooks/engineering-principles-instructions');
-const { getDefaultMode, normalizePersistedMode } = require('../../hooks/engineering-principles-config');
+const { DEFAULT_MODE, getDefaultMode, normalizeMode } = require('../../hooks/engineering-principles-config');
 
 const statePath = path.join(
   process.env.XDG_CONFIG_HOME || path.join(os.homedir(), '.config'),
@@ -19,7 +19,7 @@ const statePath = path.join(
 
 function readMode() {
   try {
-    return normalizePersistedMode(fs.readFileSync(statePath, 'utf8').trim()) || getDefaultMode();
+    return normalizeMode(fs.readFileSync(statePath, 'utf8').trim()) || getDefaultMode();
   } catch (e) {
     return getDefaultMode();
   }
@@ -57,7 +57,10 @@ export default async ({ client } = {}) => {
           const parsed = parseCommandFile(path.join(commandDir, file));
           if (parsed) config.command[name] = parsed;
         }
-      } catch (e) {}
+      } catch (e) {
+        log('warn', 'engineering-principles: failed to register commands from ' +
+          commandDir + ': ' + (e && e.message));
+      }
 
       config.skills = config.skills || {};
       config.skills.paths = config.skills.paths || [];
@@ -69,12 +72,23 @@ export default async ({ client } = {}) => {
     'experimental.chat.system.transform': async (_input, output) => {
       const mode = readMode();
       if (mode === 'off') return;
-      output.system.push(getEngineeringPrinciplesInstructions(mode));
+      // OpenCode has no prompt hook, so the natural-language deactivation
+      // phrases the skill text promises are not handled here.
+      output.system.push(getEngineeringPrinciplesInstructions(mode).replace(
+        'Disable with `stop engineering principles` or `normal mode`.',
+        'Disable with `/engineering-principles off`.',
+      ));
     },
 
     'command.execute.before': async (input) => {
       if (!input || input.command !== 'engineering-principles') return;
-      const mode = normalizePersistedMode((input.arguments || '').trim()) || getDefaultMode();
+      const arg = String(input.arguments || '').trim().toLowerCase().replace(/[.,;:!?]+$/, '');
+      const mode = arg ? normalizeMode(arg) : DEFAULT_MODE;
+      if (!mode) {
+        log('warn', 'engineering-principles: unrecognized mode "' + arg +
+          '" - expected light, standard, strict, or off; keeping ' + readMode());
+        return;
+      }
       writeMode(mode);
       log('info', 'engineering-principles ' + mode);
     },

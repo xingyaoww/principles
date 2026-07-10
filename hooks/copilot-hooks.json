@@ -16,6 +16,14 @@
         "powershell": "node \"${PLUGIN_ROOT}\\hooks\\engineering-principles-mode-tracker.js\"",
         "timeoutSec": 5
       }
+    ],
+    "subagentStart": [
+      {
+        "type": "command",
+        "bash": "node \"${PLUGIN_ROOT}/hooks/engineering-principles-subagent.js\"",
+        "powershell": "node \"${PLUGIN_ROOT}\\hooks\\engineering-principles-subagent.js\"",
+        "timeoutSec": 5
+      }
     ]
   }
 }

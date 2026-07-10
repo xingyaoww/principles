@@ -11,6 +11,10 @@ try {
     exit 0
 }
 
+if ($Mode -eq "off") {
+    exit 0
+}
+
 $Esc = [char]27
 if ([string]::IsNullOrEmpty($Mode) -or $Mode -eq "standard") {
     [Console]::Write("${Esc}[38;5;108m[ENG]${Esc}[0m")

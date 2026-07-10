@@ -34,6 +34,18 @@ test('system.transform injects the ruleset at standard mode', async () => {
   assert.match(system[0], /Build verifiable changes/);
 });
 
+test('injected text only promises the deactivation path OpenCode handles', async () => {
+  try { fs.unlinkSync(statePath); } catch (e) {}
+  const hooks = await loadPlugin({});
+  const system = await transform(hooks);
+  assert.doesNotMatch(
+    system[0],
+    /stop engineering principles/,
+    'OpenCode has no prompt hook, so natural-language deactivation must not be promised',
+  );
+  assert.match(system[0], /Disable with `\/engineering-principles off`/);
+});
+
 test('command.execute.before persists strict, transform follows it', async () => {
   const hooks = await loadPlugin({});
   await hooks['command.execute.before']({ command: 'engineering-principles', arguments: 'strict', sessionID: 's' });
@@ -55,6 +67,19 @@ test('unrelated commands do not touch the flag', async () => {
   const hooks = await loadPlugin({});
   await hooks['command.execute.before']({ command: 'commit', arguments: 'x', sessionID: 's' });
   assert.equal(fs.existsSync(statePath), false);
+});
+
+test('an unrecognized mode argument keeps the current state', async () => {
+  const hooks = await loadPlugin({});
+  await hooks['command.execute.before']({ command: 'engineering-principles', arguments: 'strict', sessionID: 's' });
+  await hooks['command.execute.before']({ command: 'engineering-principles', arguments: 'bananas', sessionID: 's' });
+  assert.equal(fs.readFileSync(statePath, 'utf8'), 'strict', 'a typo must not silently change the mode');
+});
+
+test('the bare command switches to standard, matching the command template', async () => {
+  const hooks = await loadPlugin({});
+  await hooks['command.execute.before']({ command: 'engineering-principles', arguments: '', sessionID: 's' });
+  assert.equal(fs.readFileSync(statePath, 'utf8'), 'standard');
 });
 
 test('parseCommandFile reads frontmatter description + body, LF and CRLF', () => {

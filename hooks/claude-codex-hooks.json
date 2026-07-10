@@ -6,8 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/engineering-principles-activate.js\"; exit 0",
-            "commandWindows": "if (Get-Command node -ErrorAction SilentlyContinue) { node \"$env:CLAUDE_PLUGIN_ROOT\\hooks\\engineering-principles-activate.js\" }",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/engineering-principles-activate.js\"",
             "timeout": 5,
             "statusMessage": "Loading engineering-principles mode..."
           }
@@ -20,7 +19,6 @@
           {
             "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/engineering-principles-subagent.js\"; exit 0",
-            "commandWindows": "if (Get-Command node -ErrorAction SilentlyContinue) { node \"$env:CLAUDE_PLUGIN_ROOT\\hooks\\engineering-principles-subagent.js\" }",
             "timeout": 5,
             "statusMessage": "Loading engineering-principles mode..."
           }
@@ -33,7 +31,6 @@
           {
             "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/engineering-principles-mode-tracker.js\"; exit 0",
-            "commandWindows": "if (Get-Command node -ErrorAction SilentlyContinue) { node \"$env:CLAUDE_PLUGIN_ROOT\\hooks\\engineering-principles-mode-tracker.js\" }",
             "timeout": 5,
             "statusMessage": "Tracking engineering-principles mode..."
           }

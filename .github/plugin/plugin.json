@@ -10,7 +10,6 @@
   "repository": "https://github.com/xingyaoww/ai-coding-template",
   "license": "MIT",
   "keywords": ["engineering-principles", "code-review", "debugging", "productivity"],
-  "commands": "commands/",
   "skills": "skills/",
   "hooks": "hooks/copilot-hooks.json"
 }

@@ -22,4 +22,4 @@ Principles:
 - Debug by falsifiable hypothesis, then patch the root cause.
 - Gate irreversible risk with preview, verification, audit trail, and rollback path.
 
-When editing this repository, preserve the plugin surfaces in `.codex-plugin/`, `.claude-plugin/`, `hooks/`, `.opencode/`, and `skills/`. Run `npm test` before publishing changes.
+When editing this repository, preserve the plugin surfaces in `.codex-plugin/`, `.claude-plugin/`, `.github/plugin/`, `.agents/plugins/`, `hooks/`, `.opencode/`, `skills/`, and `tests/`. Run `npm test` before publishing changes.

@@ -31,9 +31,10 @@ function readMode() {
 
 function writeHookOutput(event, mode, context = '') {
   if (isCopilot) {
-    process.stdout.write(JSON.stringify(
-      event === 'SessionStart' && context ? { additionalContext: context } : {},
-    ));
+    // Copilot only processes hook output for sessionStart and subagentStart;
+    // userPromptSubmitted output is documented as ignored.
+    const injects = (event === 'SessionStart' || event === 'SubagentStart') && context;
+    process.stdout.write(JSON.stringify(injects ? { additionalContext: context } : {}));
     return;
   }
 

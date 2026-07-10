@@ -21,10 +21,6 @@ function normalizeMode(mode) {
   return RUNTIME_MODES.includes(normalized) ? normalized : null;
 }
 
-function normalizePersistedMode(mode) {
-  return normalizeMode(mode);
-}
-
 function isDeactivationCommand(text) {
   const t = String(text || '').trim().toLowerCase().replace(/[.!?\s]+$/, '');
   return t === 'stop engineering principles' ||
@@ -72,16 +68,6 @@ function getDefaultMode() {
   return DEFAULT_MODE;
 }
 
-function writeDefaultMode(mode) {
-  const normalized = normalizeMode(mode);
-  if (!normalized) return null;
-
-  const configPath = getConfigPath();
-  fs.mkdirSync(path.dirname(configPath), { recursive: true });
-  fs.writeFileSync(configPath, JSON.stringify({ defaultMode: normalized }, null, 2), 'utf8');
-  return normalized;
-}
-
 module.exports = {
   DEFAULT_MODE,
   RUNTIME_MODES,
@@ -91,7 +77,5 @@ module.exports = {
   getClaudeDir,
   isShellSafe,
   normalizeMode,
-  normalizePersistedMode,
   isDeactivationCommand,
-  writeDefaultMode,
 };

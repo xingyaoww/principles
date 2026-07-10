@@ -3,7 +3,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { DEFAULT_MODE, normalizeMode, normalizePersistedMode } = require('./engineering-principles-config');
+const { DEFAULT_MODE, normalizeMode } = require('./engineering-principles-config');
 
 const SKILL_PATH = path.join(__dirname, '..', 'skills', 'engineering-principles', 'SKILL.md');
 
@@ -20,12 +20,6 @@ function filterSkillBodyForMode(body, mode) {
         if (labelMode) return labelMode === effectiveMode;
       }
 
-      const exampleLabel = line.match(/^-\s*([^:]+):\s*/);
-      if (exampleLabel) {
-        const labelMode = normalizeMode(exampleLabel[1].trim());
-        if (labelMode) return labelMode === effectiveMode;
-      }
-
       return true;
     })
     .join('\n');
@@ -39,14 +33,17 @@ function getFallbackInstructions(mode) {
 }
 
 function getEngineeringPrinciplesInstructions(mode) {
-  const effectiveMode = normalizePersistedMode(mode) || DEFAULT_MODE;
+  const effectiveMode = normalizeMode(mode) || DEFAULT_MODE;
   if (effectiveMode === 'off') return '';
 
   try {
     return 'ENGINEERING PRINCIPLES ACTIVE - mode: ' + effectiveMode + '\n\n' +
       filterSkillBodyForMode(fs.readFileSync(SKILL_PATH, 'utf8'), effectiveMode);
   } catch (e) {
-    return getFallbackInstructions(effectiveMode);
+    return getFallbackInstructions(effectiveMode) +
+      '\n\nWARNING: the canonical ruleset could not be read from ' + SKILL_PATH +
+      '; the condensed built-in version above is active instead. The engineering-principles ' +
+      'install may be broken - tell the user.';
   }
 }
 
