@@ -1,6 +1,6 @@
 # Principles
 
-This repository ships an always-on principles plugin for coding agents. The canonical ruleset is [skills/principles/SKILL.md](skills/principles/SKILL.md) — read it and follow its core loop when working here; its roadmap points to deeper references for code review, debugging, and agent-harness design.
+This repository ships an always-on principles plugin for coding agents. The canonical ruleset is [skills/principles/SKILL.md](skills/principles/SKILL.md) — read it and follow its core loop when working here; its roadmap points to deeper references for writing code, code review, and debugging.
 
 When editing this repository:
 

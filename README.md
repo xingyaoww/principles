@@ -6,15 +6,15 @@ Every session and every subagent gets one compact set of operating principles in
 
 ## Design
 
-The skill follows [progressive disclosure](https://openai.com/index/harness-engineering/): the always-injected [SKILL.md](skills/principles/SKILL.md) is a short map, and depth lives in references the agent opens only when the task matches.
+The skill follows progressive disclosure: the always-injected [SKILL.md](skills/principles/SKILL.md) is a short map holding the principles that apply to every task, and depth lives in per-activity references the agent opens only when the task matches.
 
 ```text
 skills/principles/
-├── SKILL.md                     # the map: core loop, principles, roadmap
+├── SKILL.md                     # the map: core loop, universal principles, roadmap
 └── references/
+    ├── writing-code.md          # designing, planning, implementing changes
     ├── code-review.md           # reviewing code, diffs, PRs
-    ├── debugging.md             # bugs, flaky tests, regressions
-    └── agent-harness.md         # designing repos/tooling for agents
+    └── debugging.md             # bugs, flaky tests, regressions
 hooks/inject.js                  # the entire runtime: one stateless script
 hooks/claude-codex-hooks.json    # SessionStart + SubagentStart
 hooks/copilot-hooks.json         # sessionStart + subagentStart
@@ -58,4 +58,4 @@ npm test
 
 The tests mechanically enforce the design: the roadmap's references must resolve (and every reference must be on the roadmap), the injected context must stay under a size budget, and all host manifests must agree on the plugin name. CI runs on Linux and Windows.
 
-This package derives its lifecycle hook architecture from Ponytail (see `NOTICE.md`) and its harness-engineering guidance from OpenAI's ["Harness engineering"](https://openai.com/index/harness-engineering/) post. The code-review reference shares DNA with [OpenHands' code-review skill](https://github.com/OpenHands/extensions/blob/main/skills/code-review/SKILL.md).
+This package derives its lifecycle hook architecture from Ponytail (see `NOTICE.md`). The harness-tending principles draw on OpenAI's ["Harness engineering"](https://openai.com/index/harness-engineering/) post, and the code-review reference shares DNA with [OpenHands' code-review skill](https://github.com/OpenHands/extensions/blob/main/skills/code-review/SKILL.md).

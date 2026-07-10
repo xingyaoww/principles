@@ -40,4 +40,6 @@ Flag comments that restate the code, narrate the diff ("previously X, now Y"), o
 
 End every review with a risk assessment — 🟢 low / 🟡 medium / 🔴 high — with the key factor named. High risk means: do not auto-merge; a human validates the specific concern.
 
-A fuller reviewer implementation of these principles (personas, PR workflows, output formats) lives in [OpenHands' code-review skill](https://github.com/OpenHands/extensions/blob/main/skills/code-review/SKILL.md).
+## Recurring feedback is a harness defect
+
+The second time you write the same review comment, stop reviewing and fix the environment: propose the lint, structural test, or CI check that enforces the rule, with an error message that teaches the fix. Taste captured once in a check applies to every future change; taste repeated in comments applies to none of them.

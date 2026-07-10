@@ -9,7 +9,7 @@ Debug by hypothesis, not by patch roulette. A fix applied without a confirmed ca
 3. **Run the cheapest high-signal experiment.** Prefer reading the actual state (logs, data, bisect, single targeted probe) over speculative edits.
 4. **Record what each experiment ruled out.** Eliminated hypotheses are progress; unrecorded ones get re-tested by the next agent.
 5. **Fix the root cause, not the symptom.** If the fix does not explain the original observation end-to-end, the investigation is not done.
-6. **Pin it.** Add the regression test or assertion that would have caught this, so the class of bug dies rather than the instance.
+6. **Upgrade the harness so this class of bug dies.** Add the regression test or assertion that would have caught it. Then fix what made the investigation slow: an error message too vague to diagnose becomes one that names the fix; a manual reproduction becomes a script; hypotheses you eliminated get recorded in the repo where the next investigator will look.
 
 ## Signals of a symptom patch
 

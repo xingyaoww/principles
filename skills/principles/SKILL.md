@@ -29,15 +29,15 @@ Before changing code:
 7. **Debug by falsifiable hypothesis, then fix the root cause.**
 8. **Gate irreversible risk** with preview, verification, audit trail, and rollback path.
 9. **The repository is the system of record.** Context that lives only in chat, external docs, or someone's head is invisible to the next agent and the next hire. Land decisions, plans, and constraints in the repo.
-10. **Enforce mechanically, not rhetorically.** Turn recurring taste and architecture rules into linters, tests, and CI whose error messages teach the fix. When an agent keeps struggling, the environment is missing a capability — fix the harness, not just the output.
+10. **Tend the harness, not just the change.** You are responsible for the environment you work in. When you struggle, hit a recurring problem, or find missing context, that is a defect in the harness: fix the root cause, then add the check, tool, or doc that makes the next occurrence either caught mechanically (lint, test, CI, error message that teaches the fix) or arrive with the context needed to solve it. Prefer mechanical enforcement over prose rules.
 
 ## Roadmap
 
 This file is a map, not a manual. Read the one reference that matches the task; skip the rest.
 
+- Designing, planning, or implementing a change → [references/writing-code.md](references/writing-code.md)
 - Reviewing code, a diff, or a PR → [references/code-review.md](references/code-review.md)
 - Debugging, flaky tests, regressions, incidents → [references/debugging.md](references/debugging.md)
-- Designing repos, docs, tooling, or workflows for coding agents → [references/agent-harness.md](references/agent-harness.md)
 
 ## Reporting
 
