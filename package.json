@@ -8,13 +8,13 @@
     "name": "Xingyao Wang",
     "url": "https://github.com/xingyaoww"
   },
-  "homepage": "https://github.com/xingyaoww/ai-coding-template",
+  "homepage": "https://github.com/xingyaoww/principles",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/xingyaoww/ai-coding-template.git"
+    "url": "git+https://github.com/xingyaoww/principles.git"
   },
   "bugs": {
-    "url": "https://github.com/xingyaoww/ai-coding-template/issues"
+    "url": "https://github.com/xingyaoww/principles/issues"
   },
   "main": "./.opencode/plugins/principles.mjs",
   "exports": {

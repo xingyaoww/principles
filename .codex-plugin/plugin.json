@@ -6,8 +6,8 @@
     "name": "Xingyao Wang",
     "url": "https://github.com/xingyaoww"
   },
-  "homepage": "https://github.com/xingyaoww/ai-coding-template",
-  "repository": "https://github.com/xingyaoww/ai-coding-template",
+  "homepage": "https://github.com/xingyaoww/principles",
+  "repository": "https://github.com/xingyaoww/principles",
   "license": "MIT",
   "keywords": ["principles", "engineering", "code-review", "debugging", "agent-harness"],
   "skills": "./skills/",
@@ -19,7 +19,7 @@
     "developerName": "Xingyao Wang",
     "category": "Productivity",
     "capabilities": ["Instructions", "Lifecycle hooks"],
-    "websiteURL": "https://github.com/xingyaoww/ai-coding-template",
+    "websiteURL": "https://github.com/xingyaoww/principles",
     "defaultPrompt": [
       "Apply the principles to this change.",
       "Review this diff following references/code-review.md.",
