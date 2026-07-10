@@ -187,7 +187,11 @@ assert.ok(
   result.stdout.includes(path.join(home, '.claude', 'settings.json')),
   'nudge must name the actual settings.json path',
 );
-assert.ok(result.stdout.includes(wrapperPath), 'nudge must point at the stable wrapper');
+// The suggested command is JSON-embedded, so backslashes appear escaped.
+assert.ok(
+  result.stdout.includes(JSON.stringify(wrapperPath).slice(1, -1)),
+  'nudge must point at the stable wrapper',
+);
 const wrapper = fs.readFileSync(wrapperPath, 'utf8');
 assert.ok(
   wrapper.includes(isWindows ? 'engineering-principles-statusline.ps1' : 'engineering-principles-statusline.sh'),
