@@ -1,0 +1,38 @@
+{
+  "name": "@xingyaoww/principles",
+  "version": "0.2.0",
+  "description": "Always-on operating principles for coding agents: observable done, data shape first, honest surface area, durable evidence, mechanical enforcement.",
+  "keywords": ["codex-plugin", "claude-plugin", "opencode-plugin", "copilot-plugin", "skills", "ai-coding", "principles"],
+  "license": "MIT",
+  "author": {
+    "name": "Xingyao Wang",
+    "url": "https://github.com/xingyaoww"
+  },
+  "homepage": "https://github.com/xingyaoww/ai-coding-template",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xingyaoww/ai-coding-template.git"
+  },
+  "bugs": {
+    "url": "https://github.com/xingyaoww/ai-coding-template/issues"
+  },
+  "main": "./.opencode/plugins/principles.mjs",
+  "exports": {
+    ".": "./.opencode/plugins/principles.mjs",
+    "./plugin": "./.opencode/plugins/principles.mjs"
+  },
+  "files": [
+    "AGENTS.md",
+    "hooks/",
+    "skills/",
+    ".opencode/",
+    ".codex-plugin/",
+    ".claude-plugin/",
+    ".github/plugin/",
+    "LICENSE",
+    "NOTICE.md"
+  ],
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\""
+  }
+}

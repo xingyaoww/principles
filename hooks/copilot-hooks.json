@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "type": "command",
+        "bash": "node \"${PLUGIN_ROOT}/hooks/inject.js\" session",
+        "powershell": "node \"${PLUGIN_ROOT}\\hooks\\inject.js\" session",
+        "timeoutSec": 5
+      }
+    ],
+    "subagentStart": [
+      {
+        "type": "command",
+        "bash": "node \"${PLUGIN_ROOT}/hooks/inject.js\" subagent",
+        "powershell": "node \"${PLUGIN_ROOT}\\hooks\\inject.js\" subagent",
+        "timeoutSec": 5
+      }
+    ]
+  }
+}

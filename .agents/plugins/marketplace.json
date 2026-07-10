@@ -1,0 +1,21 @@
+{
+  "name": "principles",
+  "interface": {
+    "displayName": "Principles"
+  },
+  "plugins": [
+    {
+      "name": "principles",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/xingyaoww/ai-coding-template.git",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

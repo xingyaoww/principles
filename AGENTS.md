@@ -1,100 +1,19 @@
-# Agent Instructions
+# Principles
 
-This file is the shared startup contract for AI coding agents working in this repository.
+This repository ships an always-on principles plugin for coding agents. The canonical ruleset is [skills/principles/SKILL.md](skills/principles/SKILL.md) — read it and follow its core loop when working here; its roadmap points to deeper references for writing code, code review, and debugging.
 
-Keep this file short. Put reusable procedures in `.agents/skills/` so they load only when relevant.
+## Invariants for editing the skill
 
-## Operating Contract
+The skill's audience is the agent producing code, and its shape is the product. Preserve these when changing it:
 
-Before editing, make the work concrete:
+- **Map, not manual.** SKILL.md holds only the core loop, principles that apply to every task, and the roadmap. Depth goes in `skills/principles/references/`. The injected context has a size budget enforced by `tests/structure.test.js` — if a change busts it, move content into a reference instead of raising the budget.
+- **Organize by activity, not by source.** References answer "what task is the agent doing" (writing code, reviewing, debugging), never "what article did this come from." When integrating new material — a blog post, a paper, another skill — distill it into agent-directed imperatives and merge it into the matching activity reference. Do not add a file that summarizes a source; attribution belongs in README or NOTICE, not in the skill.
+- **Write for the agent, not about the practice.** Every line is an instruction the agent can act on ("parse at the boundary", "script the manual repro"), not narrative for human readers ("teams have found that..."). If a sentence does not change what the agent does next, cut it.
+- **Universal vs. specific.** A rule that applies to every activity is a principle in SKILL.md; a rule that applies to one activity lives in that activity's reference. A new reference is justified only by a genuinely new activity, not by a new topic within an existing one.
+- **Every reference is on the roadmap.** Bidirectional linking is enforced by `tests/structure.test.js`; a reference no roadmap entry points to is dead surface.
+- **Tend this harness too.** When an editing rule here is violated twice, encode it as a check in `tests/structure.test.js` with an error message that teaches the fix, following the skill's own principle 10.
 
-- Write down the observable completion signal: the test that passes, command output that changes, UI behavior that appears, API response that is preserved, or review checklist that will be satisfied.
-- Read the closest existing implementation of the same pattern. Reuse local helpers, data models, naming, and tests before adding new abstractions.
-- Identify the canonical owner for the behavior. Put runtime behavior in runtime code, provider differences in adapters, policy in policy/config layers, and presentation in UI layers.
-- Check whether the change affects public APIs, persisted data, CLI behavior, config files, workflows, or third-party integrations. Preserve compatibility unless the task explicitly asks for a breaking change.
-- Prefer a data-shape or boundary change that makes special cases normal over adding conditionals around every special case.
-- Treat branching as extra API surface. Do not add fallback/`None` branches just
-  to make code broadly tolerant or import-time constructible; every branch must
-  correspond to a real supported state or caller. If a required path, dependency,
-  or config is missing, fail hard instead of silently choosing a weaker path.
-- Prefer frozen/immutable data structures for configs, tasks, events, and
-  persisted result records. Avoid creating partially empty carrier objects and
-  filling them through later assignment; construct complete values at the
-  boundary, or return a new value with explicit updates. Keep mutable state only
-  for local runtime accumulators where mutation is the simpler model.
-- Runtime or environment stages should persist raw durable artifacts they can
-  observe. Avoid deriving lossy summaries in the runner just because a later
-  report may want them; let downstream stages process raw artifacts into metrics.
-- Add API, configuration, tool, or skill surface only when there is a real caller, boundary, or repeated workflow. Remove speculative knobs.
-- For bugs, state the leading hypothesis and the experiment that would falsify it before changing several things at once.
-- Match verification depth to risk: unit checks for narrow logic, integration or real-path checks for user-visible, security, runtime, or cross-system behavior.
-- For destructive, external, production, or data-sensitive actions, produce a dry-run artifact or explicit preview before execution.
-- Preserve intent in durable artifacts: tests for behavior, comments for non-obvious invariants, docs for workflow changes, and pull request notes for tradeoffs.
-- Do not narrate internal runtime identity unless the user explicitly asks.
+## Repository rules
 
-## Work Loop
-
-1. Establish context: inspect the repo layout, relevant files, existing tests, and commands before deciding on an approach.
-2. If nested instruction files exist near the files you will edit, read the closest one before changing code.
-3. Check the skill index below. If the task matches a skill, read its `SKILL.md` before planning.
-4. Define the completion criteria and verification command or artifact. If no direct verification exists, state the manual check or residual risk.
-5. Analyze the data structures, data flow, ownership boundary, and compatibility impact.
-6. Make the smallest coherent change that satisfies the criteria. Avoid unrelated refactors.
-7. Run the most relevant verification available for the risk level.
-8. Report the changed files, verification result, compatibility impact, and remaining risk.
-
-## Project Commands
-
-Customize this section after applying the template.
-
-```bash
-# Install dependencies
-<fill in>
-
-# Run tests
-<fill in>
-
-# Run lint/type checks
-<fill in>
-```
-
-## Project Structure
-
-Customize this section after applying the template.
-
-```text
-<fill in>
-```
-
-If the repository is a monorepo or has package-level instructions, list them here. Agents should consult the closest relevant instruction file for each package they touch.
-
-## Risk Boundaries
-
-Treat these as high-risk until the project says otherwise:
-
-- deleting or overwriting files
-- database writes or migrations
-- production configuration changes
-- cloud resource creation or deletion
-- external messages, emails, tickets, comments, or posts
-- secrets, credentials, tokens, private keys, and environment files
-- user data, financial data, health data, or other sensitive records
-
-High-risk work should produce a dry-run artifact or explicit preview before execution.
-
-## Skills
-
-Repository skills live under `.agents/skills/`. When a task matches a skill, read that skill's `SKILL.md` before planning or editing. Do not copy the skill body into this file; keep `AGENTS.md` as the always-loaded index.
-
-| Skill | Path | Use When |
-|---|---|---|
-| `coding-principles` | `.agents/skills/coding-principles/SKILL.md` | Architecture, feature design, API surface, ownership boundaries, data-flow decisions, compatibility tradeoffs |
-| `hypothesis-debugging` | `.agents/skills/hypothesis-debugging/SKILL.md` | Bugs, flaky behavior, regressions, unclear failures, performance issues, root-cause analysis |
-| `evidence-code-review` | `.agents/skills/evidence-code-review/SKILL.md` | Code review, PR review, design review, risk assessment, missing verification |
-| `safe-change-workflow` | `.agents/skills/safe-change-workflow/SKILL.md` | Destructive, external, production, security, compatibility, or data-affecting changes |
-
-`CLAUDE.md` points at this file, and `.claude/skills` points at `.agents/skills`, so the same instructions and skills are shared across compatible agents.
-
-## Temporary Artifacts
-
-If a task needs temporary design notes, investigation logs, screenshots, or one-off scripts, keep them in a clearly named temporary directory such as `.agent_tmp/` or `.pr/`, and document whether they should be committed, ignored, or removed before merge.
+- Preserve the plugin surfaces: `skills/`, `hooks/`, `.opencode/`, `.claude-plugin/`, `.codex-plugin/`, `.github/plugin/`, `.agents/plugins/`, and `tests/`.
+- Run `npm test` before publishing changes; the tests are the mechanical form of this repo's own rules.

@@ -1,0 +1,15 @@
+{
+  "name": "principles",
+  "description": "Always-on operating principles for coding agents: observable done, data shape first, honest surface area, durable evidence, mechanical enforcement.",
+  "version": "0.2.0",
+  "author": {
+    "name": "Xingyao Wang",
+    "url": "https://github.com/xingyaoww"
+  },
+  "homepage": "https://github.com/xingyaoww/ai-coding-template",
+  "repository": "https://github.com/xingyaoww/ai-coding-template",
+  "license": "MIT",
+  "keywords": ["principles", "engineering", "code-review", "debugging", "agent-harness"],
+  "skills": "skills/",
+  "hooks": "hooks/copilot-hooks.json"
+}

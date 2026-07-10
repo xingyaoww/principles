@@ -1,0 +1,19 @@
+{
+  "name": "principles",
+  "description": "Always-on operating principles for coding agents.",
+  "owner": {
+    "name": "Xingyao Wang",
+    "url": "https://github.com/xingyaoww"
+  },
+  "plugins": [
+    {
+      "name": "principles",
+      "description": "Observable done, data shape first, honest surface area, durable evidence, mechanical enforcement.",
+      "source": "./",
+      "category": "productivity",
+      "tags": ["principles", "engineering", "code-review", "debugging", "agent-harness"],
+      "skills": "skills/",
+      "hooks": "hooks/copilot-hooks.json"
+    }
+  ]
+}
