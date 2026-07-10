@@ -38,6 +38,15 @@ test('the always-on injection stays a map, not a manual', () => {
   );
 });
 
+test('the per-prompt nudge stays a one-liner', () => {
+  const { getNudge } = require('../hooks/learn');
+  const nudge = getNudge();
+  assert.ok(
+    nudge.length < 500,
+    `nudge is ${nudge.length} chars; it rides along with every user message — move detail into references/upstreaming.md`,
+  );
+});
+
 test('hook commands: session start fails loudly, subagent stays quiet', () => {
   const config = JSON.parse(fs.readFileSync(path.join(root, 'hooks', 'claude-codex-hooks.json'), 'utf8')).hooks;
   const commands = (event) => config[event].flatMap((e) => e.hooks).map((h) => h.command);
@@ -46,6 +55,9 @@ test('hook commands: session start fails loudly, subagent stays quiet', () => {
   }
   for (const cmd of commands('SubagentStart')) {
     assert.match(cmd, /;\s*exit 0$/, `subagent hooks must swallow failures: ${cmd}`);
+  }
+  for (const cmd of commands('UserPromptSubmit')) {
+    assert.match(cmd, /;\s*exit 0$/, `per-prompt hooks must swallow failures — session start already reports a missing node: ${cmd}`);
   }
   for (const hook of Object.values(config).flat().flatMap((e) => e.hooks)) {
     assert.equal(hook.commandWindows, undefined, 'commandWindows is not a real hooks field');

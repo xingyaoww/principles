@@ -14,14 +14,22 @@ skills/principles/
 └── references/
     ├── writing-code.md          # designing, planning, implementing changes
     ├── code-review.md           # reviewing code, diffs, PRs
-    └── debugging.md             # bugs, flaky tests, regressions
-hooks/inject.js                  # the entire runtime: one stateless script
-hooks/claude-codex-hooks.json    # SessionStart + SubagentStart
+    ├── debugging.md             # bugs, flaky tests, regressions
+    └── upstreaming.md           # turning a user-stated principle into an upstream PR
+hooks/inject.js                  # session/subagent start: inject the map (stateless)
+hooks/learn.js                   # user prompt submit: one-line learning-loop nudge (stateless)
+hooks/claude-codex-hooks.json    # SessionStart + SubagentStart + UserPromptSubmit
 hooks/copilot-hooks.json         # sessionStart + subagentStart
 .opencode/plugins/principles.mjs # OpenCode system-prompt injection
 ```
 
 There are no modes, no state files, no commands, and no configuration. The plugin is on when installed and off when disabled or uninstalled through the host's plugin manager. Uninstalling leaves nothing behind.
+
+## Learning loop
+
+The plugin improves with use. Every user prompt carries a one-line nudge: if the message states a durable preference, correction, or principle that generalizes beyond the current repository, the agent finishes the task, then offers to upstream it. On the user's yes, the agent follows [references/upstreaming.md](skills/principles/references/upstreaming.md): clone this repo in a temp directory, land the rule where the editing invariants say it belongs, run the tests, and open a PR the user can review and merge — or reject.
+
+Privacy is a hard boundary of that protocol: nothing from the originating session — repo names, paths, code, error text — may appear in the PR. The agent authors fresh generalized examples instead. The nudge fires on Claude Code and Codex; on OpenCode and Copilot the roadmap entry in the always-injected map covers the same path.
 
 ## Install
 
@@ -58,4 +66,4 @@ npm test
 
 The tests mechanically enforce the design: the roadmap's references must resolve (and every reference must be on the roadmap), the injected context must stay under a size budget, and all host manifests must agree on the plugin name. CI runs on Linux and Windows.
 
-This package derives its lifecycle hook architecture from Ponytail (see `NOTICE.md`). The harness-tending principles draw on OpenAI's ["Harness engineering"](https://openai.com/index/harness-engineering/) post, and the code-review reference shares DNA with [OpenHands' code-review skill](https://github.com/OpenHands/extensions/blob/main/skills/code-review/SKILL.md).
+This package derives its lifecycle hook architecture from Ponytail (see `NOTICE.md`). The harness-tending principles draw on OpenAI's ["Harness engineering"](https://openai.com/index/harness-engineering/) post, and the code-review reference shares DNA with [OpenHands' code-review skill](https://github.com/OpenHands/extensions/blob/main/skills/code-review/SKILL.md). The learning loop — nudging the agent to persist generalizable lessons from live sessions — is inspired by [NousResearch's hermes-agent](https://github.com/NousResearch/hermes-agent) and its background memory/skill review.
