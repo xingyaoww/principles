@@ -4,24 +4,16 @@
     "sessionStart": [
       {
         "type": "command",
-        "bash": "node \"${PLUGIN_ROOT}/hooks/engineering-principles-activate.js\"",
-        "powershell": "node \"${PLUGIN_ROOT}\\hooks\\engineering-principles-activate.js\"",
-        "timeoutSec": 5
-      }
-    ],
-    "userPromptSubmitted": [
-      {
-        "type": "command",
-        "bash": "node \"${PLUGIN_ROOT}/hooks/engineering-principles-mode-tracker.js\"",
-        "powershell": "node \"${PLUGIN_ROOT}\\hooks\\engineering-principles-mode-tracker.js\"",
+        "bash": "node \"${PLUGIN_ROOT}/hooks/inject.js\" session",
+        "powershell": "node \"${PLUGIN_ROOT}\\hooks\\inject.js\" session",
         "timeoutSec": 5
       }
     ],
     "subagentStart": [
       {
         "type": "command",
-        "bash": "node \"${PLUGIN_ROOT}/hooks/engineering-principles-subagent.js\"",
-        "powershell": "node \"${PLUGIN_ROOT}\\hooks\\engineering-principles-subagent.js\"",
+        "bash": "node \"${PLUGIN_ROOT}/hooks/inject.js\" subagent",
+        "powershell": "node \"${PLUGIN_ROOT}\\hooks\\inject.js\" subagent",
         "timeoutSec": 5
       }
     ]

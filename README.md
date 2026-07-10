@@ -1,55 +1,36 @@
-# Engineering Principles
+# Principles
 
-A small user-level skill/plugin for AI coding agents.
+An always-on ruleset for coding agents, shipped as a user-level plugin for Claude Code, Codex, Copilot CLI, and OpenCode.
 
-It keeps one ruleset active across sessions and subagents: observable done, existing path first, data shape before control flow, honest surface area, durable raw artifacts, hypothesis debugging, and risk gates for irreversible work.
+Every session and every subagent gets one compact set of operating principles injected at start: observable done, existing path first, data shape before control flow, honest surface area, durable raw artifacts, hypothesis debugging, risk gates, the repository as system of record, and mechanical enforcement over prose.
 
-## What Ships
+## Design
 
-```text
-skills/engineering-principles/SKILL.md  # canonical ruleset
-hooks/                                  # Claude/Codex/Copilot lifecycle hooks
-.opencode/plugins/                      # OpenCode system-prompt injection
-.codex-plugin/plugin.json               # Codex plugin manifest
-.claude-plugin/                         # Claude Code plugin + marketplace manifests
-.github/plugin/                         # Copilot CLI plugin + marketplace manifests
-.agents/plugins/marketplace.json        # Codex marketplace manifest
-tests/                                  # hook and adapter checks
-```
-
-The repo intentionally avoids project-template files. Install it at the user or agent level instead of copying it into every codebase.
-
-## Modes
-
-- `light`: apply the loop with minimal output.
-- `standard`: default; include evidence, compatibility impact, and residual risk.
-- `strict`: challenge speculative surface, silent fallbacks, lossy summaries, and unsupported scope.
-
-Switch modes with:
+The skill follows [progressive disclosure](https://openai.com/index/harness-engineering/): the always-injected [SKILL.md](skills/principles/SKILL.md) is a short map, and depth lives in references the agent opens only when the task matches.
 
 ```text
-/engineering-principles light
-/engineering-principles standard
-/engineering-principles strict
-/engineering-principles off
+skills/principles/
+├── SKILL.md                     # the map: core loop, principles, roadmap
+└── references/
+    ├── code-review.md           # reviewing code, diffs, PRs
+    ├── debugging.md             # bugs, flaky tests, regressions
+    └── agent-harness.md         # designing repos/tooling for agents
+hooks/inject.js                  # the entire runtime: one stateless script
+hooks/claude-codex-hooks.json    # SessionStart + SubagentStart
+hooks/copilot-hooks.json         # sessionStart + subagentStart
+.opencode/plugins/principles.mjs # OpenCode system-prompt injection
 ```
 
-Bare `/engineering-principles` switches to `standard`. An unrecognized mode keeps the current one and reports the typo instead of silently downgrading.
-
-Mode switches are session-scoped: they survive resume and compaction, and a new session starts back at the default. To change the default, set the `ENGINEERING_PRINCIPLES_DEFAULT_MODE` environment variable or write `~/.config/engineering-principles/config.json`:
-
-```json
-{ "defaultMode": "strict" }
-```
-
-Host notes:
-
-- The hooks also parse `/principles` and `/ep`, but those aliases only work on hosts that forward unrecognized slash text to hooks. On Claude Code, use the `/engineering-principles` skill command.
-- Mode state is one file per host per user, so concurrent sessions on the same host share it: subagent injection and the statusline badge follow the most recent write.
-- Copilot CLI does not process hook output on prompt submission, so a mode switch there takes effect for subsequently spawned subagents and the next session, without an in-session confirmation.
-- OpenCode has no session lifecycle hook, so its mode state (including `off`) persists across sessions until you run the command again. Natural-language deactivation ("stop engineering principles" / "normal mode") works on Claude Code, Codex, and Copilot, but not on OpenCode.
+There are no modes, no state files, no commands, and no configuration. The plugin is on when installed and off when disabled or uninstalled through the host's plugin manager. Uninstalling leaves nothing behind.
 
 ## Install
+
+Claude Code:
+
+```text
+/plugin marketplace add xingyaoww/ai-coding-template
+/plugin install principles@principles
+```
 
 Codex:
 
@@ -57,36 +38,17 @@ Codex:
 codex plugin marketplace add xingyaoww/ai-coding-template
 ```
 
-Then open `/plugins`, install Engineering Principles, review and trust the lifecycle hooks, and start a new thread.
+Then open `/plugins`, install Principles, review and trust the lifecycle hooks, and start a new thread.
 
-Claude Code:
-
-```text
-/plugin marketplace add xingyaoww/ai-coding-template
-/plugin install engineering-principles@engineering-principles
-```
-
-Copilot CLI: the plugin manifests live in `.github/plugin/` (hooks in `hooks/copilot-hooks.json`). Add this repository through Copilot's plugin marketplace flow and trust the lifecycle hooks.
+Copilot CLI: the manifests live in `.github/plugin/` (hooks in `hooks/copilot-hooks.json`). Add this repository through Copilot's plugin marketplace flow and trust the lifecycle hooks.
 
 OpenCode from a checkout:
 
 ```json
-{ "plugin": ["./.opencode/plugins/engineering-principles.mjs"] }
+{ "plugin": ["./.opencode/plugins/principles.mjs"] }
 ```
 
-The hooks require `node` on the non-interactive shell PATH. If Node is missing, the skill files still work; the session-start hook reports the missing dependency once per session, and the per-prompt hooks stay quiet.
-
-## Statusline
-
-On Claude Code the plugin offers to add a statusline badge ([ENG], [ENG:STRICT]) on first startup. The suggested command points at a small wrapper in `~/.config/engineering-principles/` that the plugin regenerates at session start, so the badge survives plugin updates and degrades silently if the plugin is removed.
-
-## Uninstall
-
-Remove the plugin through your host's plugin manager, then clean up whatever you enabled:
-
-- the `statusLine` entry in `~/.claude/settings.json` (or `$CLAUDE_CONFIG_DIR/settings.json`)
-- `~/.config/engineering-principles/` (statusline wrapper and optional `config.json`)
-- the `.engineering-principles-active` mode flag in `~/.claude`, `$CLAUDE_CONFIG_DIR`, the Codex/Copilot plugin data dir, or `~/.config/opencode`
+The hooks require `node` on the non-interactive shell PATH. If Node is missing, the skill files still work; the session-start hook reports the missing dependency once per session, and the subagent hook stays quiet.
 
 ## Development
 
@@ -94,6 +56,6 @@ Remove the plugin through your host's plugin manager, then clean up whatever you
 npm test
 ```
 
-Tests also run in CI on Linux and Windows (`.github/workflows/test.yml`).
+The tests mechanically enforce the design: the roadmap's references must resolve (and every reference must be on the roadmap), the injected context must stay under a size budget, and all host manifests must agree on the plugin name. CI runs on Linux and Windows.
 
-This package derives its lifecycle hook architecture from Ponytail. See `NOTICE.md` for attribution.
+This package derives its lifecycle hook architecture from Ponytail (see `NOTICE.md`) and its harness-engineering guidance from OpenAI's ["Harness engineering"](https://openai.com/index/harness-engineering/) post. The code-review reference shares DNA with [OpenHands' code-review skill](https://github.com/OpenHands/extensions/blob/main/skills/code-review/SKILL.md).

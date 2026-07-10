@@ -1,11 +1,11 @@
 {
-  "name": "engineering-principles",
+  "name": "principles",
   "interface": {
-    "displayName": "Engineering Principles"
+    "displayName": "Principles"
   },
   "plugins": [
     {
-      "name": "engineering-principles",
+      "name": "principles",
       "source": {
         "source": "url",
         "url": "https://github.com/xingyaoww/ai-coding-template.git",

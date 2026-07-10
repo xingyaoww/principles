@@ -1,14 +1,14 @@
 {
-  "name": "engineering-principles",
-  "description": "Always-on engineering principles for AI coding agents.",
+  "name": "principles",
+  "description": "Always-on operating principles for coding agents.",
   "owner": {
     "name": "Xingyao Wang",
     "url": "https://github.com/xingyaoww"
   },
   "plugins": [
     {
-      "name": "engineering-principles",
-      "description": "Observable done, data path first, honest surface area, durable evidence.",
+      "name": "principles",
+      "description": "Observable done, data shape first, honest surface area, durable evidence, mechanical enforcement.",
       "source": "./",
       "category": "productivity"
     }

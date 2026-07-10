@@ -6,9 +6,9 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/engineering-principles-activate.js\"",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/inject.js\" session",
             "timeout": 5,
-            "statusMessage": "Loading engineering-principles mode..."
+            "statusMessage": "Loading principles..."
           }
         ]
       }
@@ -18,21 +18,9 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/engineering-principles-subagent.js\"; exit 0",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/inject.js\" subagent; exit 0",
             "timeout": 5,
-            "statusMessage": "Loading engineering-principles mode..."
-          }
-        ]
-      }
-    ],
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/engineering-principles-mode-tracker.js\"; exit 0",
-            "timeout": 5,
-            "statusMessage": "Tracking engineering-principles mode..."
+            "statusMessage": "Loading principles..."
           }
         ]
       }

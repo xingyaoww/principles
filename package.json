@@ -1,8 +1,8 @@
 {
-  "name": "@xingyaoww/engineering-principles",
-  "version": "0.1.0",
-  "description": "Always-on engineering principles for AI coding agents: observable done, data path first, honest surface area, durable evidence.",
-  "keywords": ["codex-plugin", "claude-plugin", "opencode-plugin", "copilot-plugin", "skills", "ai-coding", "engineering-principles"],
+  "name": "@xingyaoww/principles",
+  "version": "0.2.0",
+  "description": "Always-on operating principles for coding agents: observable done, data shape first, honest surface area, durable evidence, mechanical enforcement.",
+  "keywords": ["codex-plugin", "claude-plugin", "opencode-plugin", "copilot-plugin", "skills", "ai-coding", "principles"],
   "license": "MIT",
   "author": {
     "name": "Xingyao Wang",
@@ -16,10 +16,10 @@
   "bugs": {
     "url": "https://github.com/xingyaoww/ai-coding-template/issues"
   },
-  "main": "./.opencode/plugins/engineering-principles.mjs",
+  "main": "./.opencode/plugins/principles.mjs",
   "exports": {
-    ".": "./.opencode/plugins/engineering-principles.mjs",
-    "./plugin": "./.opencode/plugins/engineering-principles.mjs"
+    ".": "./.opencode/plugins/principles.mjs",
+    "./plugin": "./.opencode/plugins/principles.mjs"
   },
   "files": [
     "AGENTS.md",
