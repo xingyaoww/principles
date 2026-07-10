@@ -28,14 +28,14 @@ There are no modes, no state files, no commands, and no configuration. The plugi
 Claude Code:
 
 ```text
-/plugin marketplace add xingyaoww/ai-coding-template
+/plugin marketplace add xingyaoww/principles
 /plugin install principles@principles
 ```
 
 Codex:
 
 ```bash
-codex plugin marketplace add xingyaoww/ai-coding-template
+codex plugin marketplace add xingyaoww/principles
 ```
 
 Then open `/plugins`, install Principles, review and trust the lifecycle hooks, and start a new thread.
