@@ -38,6 +38,7 @@ This file is a map, not a manual. Read the one reference that matches the task; 
 - Designing, planning, or implementing a change → [references/writing-code.md](references/writing-code.md)
 - Reviewing code, a diff, or a PR → [references/code-review.md](references/code-review.md)
 - Debugging, flaky tests, regressions, incidents → [references/debugging.md](references/debugging.md)
+- The user stated a durable, generalizable principle worth keeping → [references/upstreaming.md](references/upstreaming.md)
 
 ## Reporting
 
