@@ -1,6 +1,6 @@
 {
   "name": "principles",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Always-on operating principles for coding agents: observable done, data shape first, honest surface area, durable evidence, mechanical enforcement.",
   "author": {
     "name": "Xingyao Wang",

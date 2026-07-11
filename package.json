@@ -1,6 +1,6 @@
 {
   "name": "@xingyaoww/principles",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Always-on operating principles for coding agents: observable done, data shape first, honest surface area, durable evidence, mechanical enforcement.",
   "keywords": ["codex-plugin", "claude-plugin", "opencode-plugin", "copilot-plugin", "skills", "ai-coding", "principles"],
   "license": "MIT",
