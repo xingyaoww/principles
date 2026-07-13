@@ -23,6 +23,7 @@ For designing, planning, and implementing changes. The core loop in SKILL.md is 
 ## While implementing
 
 - Smallest coherent change that preserves the contract. No drive-by refactors mixed into a behavior change; ship them separately.
+- Enforce a constraint at the boundary that owns it. Use permissions for access, network policy for connectivity, and the upstream dependency for dependency behavior; do not simulate those controls by rewriting commands or patching source during a downstream build.
 - Fail fast and specific. Write error messages that tell the reader what to do — an error that teaches the fix turns every future failure into instructions.
 - Make new behavior observable as you build it: structured logs, persisted artifacts, statuses that can be queried. If you cannot observe it, you cannot verify it — and neither can the next agent.
 
